@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ذاكر الذكاء الاصطناعي</title>
+<meta name="claude:search" content="تطبيق مذاكرة عربي لمقرر الذكاء الاصطناعي وتطبيقاته بعشر محاضرات: ملخصات واضحة، بطاقات حفظ، اختبارات مع مراجعة كاملة للإجابات، اختبارات تجريبية، ألعاب تعليمية وتتبع للإتقان. كل سؤال مربوط بصفحته الأصلية من المحاضرة. يشبه تطبيقات البطاقات والمراجعة المتباعدة مثل Anki و Quizlet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#121212,#efefea);--mut:light-dark(#5b5b57,#a9a9a2);--pl:light-dark(#ececE8,#262624);--pl2:light-dark(#d8d8d4,#34342f);--ln:light-dark(#d8d8d4,#3b3b36);--hi:#ffe600;--hiInk:#121212;--ok:light-dark(#17703a,#5fd38a);--okBg:light-dark(#e3f4e8,#1d3325);--no:light-dark(#b3261e,#ff8a80);--noBg:light-dark(#fbe7e5,#3a1f1d);--card:light-dark(#ffffff,#212120)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{line-height:1.3;margin:0 0 .4em;font-weight:700}h1{font-size:30px}h2{font-size:23px}h3{font-size:19px}
+p{margin:.3em 0 .8em}b{font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #2b6fff;outline-offset:2px}
+bdi,.en{unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:10px;padding:10px 16px;min-height:56px}
+.top .t{font-weight:700;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{width:44px;height:44px;border-radius:10px;font-size:22px;display:grid;place-items:center}
+.back:hover{background:var(--pl)}.back[hidden]{display:none}
+.cd{font-size:14px;color:var(--mut);white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:16px}
+nav.tabs{position:fixed;bottom:0;inset-inline:0;z-index:6;background:var(--bg);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{min-height:64px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut)}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button[aria-current=page]{color:var(--ink);font-weight:700}
+nav.tabs button[aria-current=page] svg{background:var(--hi);color:var(--hiInk);border-radius:8px;padding:2px;width:30px;height:28px}
+</style>
+<header class="top"><button class="back" id="back" aria-label="رجوع" hidden>→</button><div class="t" id="ttl">ذاكر الذكاء الاصطناعي</div><div class="cd" id="cd"></div></header>
+<main id="v"><p style="padding:40px 0;text-align:center;color:var(--mut)">جاري تحميل المحتوى…</p></main>
+<nav class="tabs" id="tabs" aria-label="الأقسام"></nav>
+<div id="modal"></div>
+<style>
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;background:var(--pl);font-weight:600;font-size:16px;text-align:center;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}.btn:hover{background:var(--pl2)}
+.btn.pri{background:var(--ink);color:var(--bg)}.btn.pri:hover{opacity:.9}
+.btn.hi{background:var(--hi);color:var(--hiInk)}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:14px;border-radius:10px}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:12px}
+.plane{background:var(--pl);border-radius:16px;padding:16px;margin-bottom:12px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:2px 10px;border-radius:99px;background:var(--pl);font-size:13px;font-weight:600;border:1px solid transparent}
+button.chip:hover{border-color:var(--ink)}
+.pA{background:var(--hi);color:var(--hiInk)}.pB{background:var(--pl2)}.pC{background:transparent;border-color:var(--ln)}
+.bar{height:10px;border-radius:99px;background:var(--pl2);overflow:hidden}.bar>i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.list{list-style:none;padding:0;margin:0}.list>li{border-bottom:1px solid var(--ln)}
+.lnk{display:flex;align-items:center;gap:12px;width:100%;padding:14px 4px;text-align:start;min-height:56px}
+.lnk:hover{background:var(--pl)}.lnk .grow{flex:1}
+.no{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;font-weight:700;background:var(--pl2)}
+.hl{background:light-dark(#fff8b8,#3a3612);border-inline-start:4px solid var(--hi);padding:12px 14px;border-radius:8px;margin:8px 0}
+.extra{border:1px dashed var(--ln);padding:10px 12px;border-radius:10px;font-size:15px}
+.extra::before{content:"شرح إضافي من خارج الملفات";display:block;font-size:12px;color:var(--mut);font-weight:700}
+input[type=text],input[type=search],input[type=datetime-local],input[type=time],input[type=number],textarea,select{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--card);font-size:16px}
+textarea{min-height:120px}
+.seg{display:flex;background:var(--pl);border-radius:12px;padding:4px;gap:4px;overflow-x:auto;margin-bottom:14px}
+.seg button{flex:1 0 auto;min-height:40px;padding:4px 12px;border-radius:9px;font-size:14px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0002}
+</style>
+<style>
+.q{font-size:22px;font-weight:600;line-height:1.6;margin:6px 0 16px;white-space:pre-line}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;padding:14px 16px;min-height:56px;border-radius:14px;border:2px solid var(--ln);background:var(--card);font-size:17px;line-height:1.6;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--mut)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;background:var(--pl);display:grid;place-items:center;font-size:14px;font-weight:700}
+.opt.sel{border-color:var(--ink)}.opt.sel .k{background:var(--ink);color:var(--bg)}
+.opt.ok{border-color:var(--ok);background:var(--okBg)}.opt.bad{border-color:var(--no);background:var(--noBg)}
+.opt.off{opacity:.35}
+.mark{font-weight:700}.mark.ok{color:var(--ok)}.mark.bad{color:var(--no)}
+.fb{border-radius:14px;padding:14px 16px;margin:14px 0}
+.fb.ok{background:var(--okBg)}.fb.bad{background:var(--noBg)}
+.fb h3{margin:0 0 4px}
+.conf{margin-top:14px}.conf .row .btn{flex:1}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;color:var(--mut)}.prog .bar{flex:1}
+.combo{font-weight:700;color:var(--ink);background:var(--hi);color:var(--hiInk);padding:0 8px;border-radius:8px}
+.ord{display:grid;gap:8px}
+.slot{min-height:48px;border:2px dashed var(--ln);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.mgrid .opt{font-size:15px;padding:10px 12px;min-height:48px}
+.pair-tag{flex:none;min-width:26px;height:26px;border-radius:8px;background:var(--hi);color:var(--hiInk);display:grid;place-items:center;font-size:13px;font-weight:700}
+.navg{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.navg button{height:44px;border-radius:10px;background:var(--pl);font-weight:700;font-size:14px;position:relative}
+.navg button.ans{background:var(--ink);color:var(--bg)}.navg button.cur{outline:3px solid var(--hi)}
+.navg button.fl::after{content:"";position:absolute;top:4px;inset-inline-end:4px;width:8px;height:8px;border-radius:50%;background:#e0a100}
+.fc{min-height:240px;display:flex;flex-direction:column;justify-content:center;border-radius:20px;padding:22px;background:var(--card);border:2px solid var(--ln)}
+.fc .front{font-size:22px;font-weight:600}
+.fc ol,.fc ul{padding-inline-start:22px;margin:6px 0}
+.mask{background:var(--pl2);color:transparent;border-radius:4px;cursor:pointer;user-select:none}
+.toast{position:fixed;bottom:96px;inset-inline:16px;margin:auto;max-width:480px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;z-index:20;text-align:center;font-weight:600;animation:tin .2s}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+.sheet{position:fixed;inset:0;z-index:15;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--bg);width:100%;max-width:900px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px 28px;animation:tin .2s}
+.sheet img{width:100%;height:auto;border-radius:10px;border:1px solid var(--ln);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:start;vertical-align:top}th{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+@media print{nav.tabs,header.top,.noprint{display:none!important}body{padding:0}.mask{color:inherit;background:none}details{display:block}details>*{display:block!important}}
+@media(max-width:600px){h1{font-size:26px}.q{font-size:21px}main{padding:12px}}
+</style>
+<style>
+.hero{background:var(--ink);color:var(--bg);border-radius:22px;padding:22px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero .why{color:light-dark(#d8d8d4,#3b3b36);font-size:15px;margin:4px 0 14px}
+.hero .btn.hi{font-size:20px;min-height:60px;width:100%}
+.hero .meta{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:12px;opacity:.85}
+.journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.st{border-radius:14px;background:var(--pl);padding:8px 6px;text-align:center;position:relative;overflow:hidden;min-height:76px;display:flex;flex-direction:column;justify-content:flex-end}
+.st i{position:absolute;inset-inline:0;bottom:0;background:var(--hi);opacity:.9}
+.st b,.st span{position:relative;display:block}.st b{font-size:20px}.st span{font-size:11px}
+.st.done{outline:2px solid var(--ink)}
+.stat{font-size:28px;font-weight:700;line-height:1.2}
+</style>
+<script>window.COURSE={list:[],add(x){this.list.push(x)}};</script>
+<script src="data/L01.js"></script><script src="data/L02.js"></script><script src="data/L03.js"></script><script src="data/L04.js"></script><script src="data/L05.js"></script>
+<script src="data/L06.js"></script><script src="data/L07.js"></script><script src="data/L08.js"></script><script src="data/L09.js"></script><script src="data/L10.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
