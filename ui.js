@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s);
 const V=$('#v'), TTL=$('#ttl'), BACK=$('#back');
 const AR='أبجد'.split('');
 const KEYS=['أ','ب','ج','د','هـ','و'];
-const pageImg=(lec,p)=>`pages/${lec}/${p}.jpg`;
+const pageImg=(lec,p)=>`${+lec.slice(1)<=5?'upload-2':'upload-3'}/pages/${lec}/${p}.jpg`;
 const ot=s=>/[\u0600-\u06FF]/.test(s)?esc(s):`<bdi dir="ltr">${esc(s)}</bdi>`;
 const canon=i=>{const t=E.cleanTerm(i.term||'');const m=t.match(/\(([A-Za-z][^)]*)\)/);return m?m[1].toLowerCase():E.norm(t.replace(/\s*\([^)]*\)/g,''))};
 const src=(lec,ps)=>(ps||[]).map(p=>`<button class="chip" data-a="page" data-l="${lec}" data-p="${p}" aria-label="افتح صفحة ${p} من المحاضرة ${E.lec(lec).n}">م${E.lec(lec).n} · ص${p}</button>`).join(' ');
